@@ -1,14 +1,3 @@
-Forma odevzdani je na tobe, podstatna je nejaka rozprava - proc jsi to resil, tak jak jsi to resil; na cem ses zaseknul
-a jak si to vyresil; jak by to slo resit jinak; jak by to reseni skalovalo; jak se to bude chovat z hlediska
-{performance, udrzitelnosti kodu, security, …}; kde to reseni je optimalni a kde naopak neni; co by slo zlepsit ale proc
-to right now nezlepsujes; jak dlouho ti to realne trvalo (research/implementace/debug/…); ...
-
-Ac nechci rict, ze ten vyslednej kod “neni zas tak podstatnej”, tak nas zaroven velice zajima zpusob premysleni, co te
-vsechno u tech reseni napadnulo, co si zavrhnul a co naopak udelal, co bys udelal kdyby to melo jit realne do produkce
-atp.
-
-Dotazy jsou welcomed, kdyby cokoliv tak proste pis/volej :)
-
 # Rozprava
 
 ## Výber zadania

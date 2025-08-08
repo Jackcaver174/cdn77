@@ -1,0 +1,13 @@
+*.out
+*.lst
+*.o
+*.sym
+*.obj
+*.a
+*.dylib
+*.dSYM/
+cmake-build-debug/
+.idea/
+
+node_modules/
+dist/

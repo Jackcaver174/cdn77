@@ -6,10 +6,10 @@
   jazyku žiadny kód ešte nenapísal a **c++** úloha na mňa pôsobila strašidelne
 
 - po opätovnom, dôkladnom prečítaní vyhrala **cache** a **DNS**, hlavne pre nginx. S nginx som sa stretol, keď som chcel
-  mať svoje strańky verejne dostupné na internete - hostujem ich na Raspi 5 (používam nginx ale každé pridatie novej
+  mať svoje stránky verejne dostupné na internete - hostujem ich na Raspi 5 (používam nginx ale každé pridatie novej
   stránky nebola príjemná záležitosť, pretože nginx bola pre mňa čierna skrinka) a cez cloudflare tunnel robím viditeľné
 
-- taktiež som mal pocit, že je nginx populárny a urcčte sa mi jeho bližšia znalost bude hodiť
+- taktiež som mal pocit, že je nginx populárny a určite sa mi jeho bližšia znalost bude hodiť
 
 - druhým favoritom bola úloha **devops**, na nej ma ale odradilo príliš veľa pojmov, o ktorých som maximálne počul, ale
   ani neviem čo robia - **Prometheus**, **Grafana**, **Kafka**

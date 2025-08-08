@@ -9,24 +9,25 @@
 ### Riešenie
 
 - Idea algoritmu je jednoducha, myslim, ze sa najlepsie vysvetli na priklade.
-- Majme zadane zaznamy \*.bbb.cc.d a aaaa.bbb.cc.\* a prichadzajuci zaznam je q.w.e.r.t.y.bbb.cc.d.
+- Majme zadane zaznamy **\*.bbb.cc.d** a **aaaa.bbb.cc.\*'** a prichadzajuci zaznam je **q.w.e.r.t.y.bbb.cc.d**
 - Wildcard zaznamy budeme delit podla pozicie hviezdicky (prefix na zaciatku, suffix na konci) a pre
   kazdy druh budeme mat hash table.
 
-- Do hash table vlozime „telo“ bez \*, teda \*.bbb.cc.d → bbb.cc.d a aaaa.bbb.cc.\* → aaaa.bbb.cc (toto
+- Do hash table vlozime „telo“ bez \*, teda **\*.bbb.cc.d** → **bbb.cc.d** a **aaaa.bbb.cc.\*'** → **aaaa.bbb.cc** (toto
   sa vlozi do hash tabulky).
 
 - Ked chceme zistit, ci prichadzajuci zaznam odpoveda nejakej wildcard maske, z prichadzajuceho
-  zaznamu budeme vytvarat subdomeny a tie hladat v hashtables, takto:
+  zaznamu budeme vytvarat subdomeny a tie hladat v hashtables (aj prefix a suffix), takto:
 
-- q.w.e.r.t.y.bbb.cc.d → q, q.w, q.w.e, q.w.e.r, ...
+- **q.w.e.r.t.y.bbb.cc.d** → **q**, **q.w**, **q.w.e**, **q.w.e.r**, ...
 - Danu subdomenu potom hladame v hash table pre suffix wildcard zaznamy.
-- Pre prefix tvorime subdomeny takto: d, cc.d, bbb.cc.d, ...
-- Preco to funguje? Predstavme si, ze prehladavame suffix hashtable so subdomenou q.w a zistime, ze
-  uz to v hash table je. To znamena, ze musime mat wildcard zaznam q.w.\*.
+- Pre prefix tvorime subdomeny takto: **d**, **cc.d**, **bbb.cc.d**, ...
+- Preco to funguje? Predstavme si, ze prehladavame **suffix** hashtable so subdomenou q.w a zistime, ze
+  uz to v hash table je. To znamena, ze musime mat wildcard zaznam q.w.\*. Tento zaznam ale urcite pasuje na nas kvoli
+  sposobu akym vyhladavame
 
 - Napad je velmi jednoduchy a intuitivny, tazka cast pre mna bola pochopit, ako je to implementovane
-  v nginx.
+  v **nginx**.
 
 - Logika je v podstate rovnaka, ale pre drobne optimalizacne triky mi to dalo zabrat.
 - Nginx ma tiez dve hash table pre wildcard zaznamy, rozdiel je pri vkladani prefix wildcardov – \*
@@ -36,10 +37,10 @@
   vytvori novu hash tabulku, do ktorej vlozi example.
 
 - Rozdiel pri vkladani sa preukaze aj pri vyhladavani. Ked mame zaznam www.example.com, tiez to
-  otocime a berieme subdomeny medzi bodkami, teda com, example a www. Ak najdeme v hash tabulke com,
-  ziskame pointer na vnorenú hash tabulku a vnej vyhladavame example a tak dalej. Asi neprekvapi, ze
-  treba rozlisit rozne situacie pri najdeni v hash tabulke. Mozno je to uz koniec, alebo sa este
-  pokracuje. Nginx pouziva dva LSB pre rozlisenie tychto situacii, konkretne:
+  otocime (ked hladame v prefix hash table) a berieme subdomeny medzi bodkami, teda com, example a www. Ak najdeme v
+  hash tabulke com, ziskame pointer na vnorenú hash tabulku a vnej vyhladavame example a tak dalej. Asi neprekvapi, ze
+  treba rozlisit rozne situacie pri najdeni v hash tabulke. Mozno je to uz koniec, alebo sa este pokracuje. Nginx
+  pouziva dva LSB pre rozlisenie tychto situacii, konkretne:
   ```c
   /*
        * the 2 low bits of value have the special meaning:
